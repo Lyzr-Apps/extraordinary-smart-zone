@@ -1,0 +1,120 @@
+{
+  "workflow": {
+    "name": "Lyzr Credit Calculator",
+    "description": "Coordinates architecture design and cost estimation for Lyzr platform applications",
+    "created_at": "2025-12-16",
+    "nodes": [
+      {
+        "id": "input",
+        "type": "input",
+        "label": "User Problem Statement",
+        "description": "User describes their app idea for credit calculation",
+        "position": {"x": 400, "y": 50},
+        "nodeCategory": "input"
+      },
+      {
+        "id": "manager",
+        "type": "manager",
+        "label": "Credit Calculator Manager",
+        "description": "Coordinates architecture design and cost estimation workflow",
+        "position": {"x": 400, "y": 180},
+        "nodeCategory": "agent",
+        "agent_id": "6940e95c4659bbff8571269b"
+      },
+      {
+        "id": "architecture_agent",
+        "type": "sub-agent",
+        "label": "Architecture Designer Agent",
+        "description": "Analyzes problem statements to infer optimal agent architecture",
+        "position": {"x": 200, "y": 350},
+        "nodeCategory": "agent",
+        "agent_id": "6940e9304659bbff8571269a"
+      },
+      {
+        "id": "cost_agent",
+        "type": "sub-agent",
+        "label": "Cost Estimator Agent",
+        "description": "Calculates total credits using Lyzr pricing structure",
+        "position": {"x": 600, "y": 350},
+        "nodeCategory": "agent",
+        "agent_id": "6940e9433cc5fbe223af8ee1"
+      },
+      {
+        "id": "output",
+        "type": "output",
+        "label": "Unified Response",
+        "description": "Combined architecture + itemized cost breakdown",
+        "position": {"x": 400, "y": 500},
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      {"from": "input", "to": "manager", "label": "Problem Statement"},
+      {"from": "manager", "to": "architecture_agent", "label": "Analyze Architecture"},
+      {"from": "manager", "to": "cost_agent", "label": "Calculate Costs"},
+      {"from": "architecture_agent", "to": "manager", "label": "Architecture Design"},
+      {"from": "cost_agent", "to": "manager", "label": "Cost Breakdown"},
+      {"from": "manager", "to": "output", "label": "Aggregated Response"}
+    ]
+  },
+  "agents": [
+    {
+      "agent_id": "6940e95c4659bbff8571269b",
+      "name": "Credit Calculator Manager",
+      "type": "manager",
+      "description": "Coordinates the architecture design and cost estimation workflow, aggregates the agent architecture with itemized cost breakdown into a unified response",
+      "agent_role": "Workflow coordinator for credit calculation",
+      "agent_goal": "Receive user problem statements, coordinate sub-agents, and return unified architecture + cost breakdown",
+      "provider_id": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "managed_agents": [
+        {
+          "id": "6940e9304659bbff8571269a",
+          "name": "Architecture Designer Agent",
+          "usage_description": "Analyzes problem statements to design optimal agent architecture including agents, knowledge bases, tools, sessions, memory, and RAI requirements"
+        },
+        {
+          "id": "6940e9433cc5fbe223af8ee1",
+          "name": "Cost Estimator Agent",
+          "usage_description": "Calculates total credits and costs by applying Lyzr pricing structure to the architecture components with detailed itemized breakdown"
+        }
+      ],
+      "tool_configs": [],
+      "trigger": "Calculate Credits button on Calculator Screen"
+    },
+    {
+      "agent_id": "6940e9304659bbff8571269a",
+      "name": "Architecture Designer Agent",
+      "type": "sub-agent",
+      "description": "Analyzes problem statements to infer optimal agent architecture including number of agents, knowledge bases, tools, sessions, RAI requirements, memory needs, and recommended models for each agent",
+      "agent_role": "Agent architecture specialist",
+      "agent_goal": "Analyze problem statements and infer optimal Lyzr agent architectures",
+      "provider_id": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.4,
+      "top_p": 1,
+      "managed_agents": [],
+      "tool_configs": [],
+      "trigger": "Auto (via Manager)"
+    },
+    {
+      "agent_id": "6940e9433cc5fbe223af8ee1",
+      "name": "Cost Estimator Agent",
+      "type": "sub-agent",
+      "description": "Calculates total credits by applying Lyzr pricing (Creation: Agent $0.05, Session $0.05, KB $1, RAI $1, Tool $0.10; Retrieval: KB $0.05, API Light $0.05, RAI $0.10, Memory $0.005; Models: GPT-5 $1.25/$10, GPT-5 Mini $0.25/$2, GPT-5 Nano $0.05/$0.40 per 1M tokens) to architecture components with token usage estimates",
+      "agent_role": "Lyzr pricing calculator",
+      "agent_goal": "Calculate accurate credit consumption based on architecture components",
+      "provider_id": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1,
+      "managed_agents": [],
+      "tool_configs": [],
+      "trigger": "Auto (via Manager)"
+    }
+  ],
+  "knowledge_bases": [],
+  "integrations": []
+}
